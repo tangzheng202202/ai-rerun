@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>magpie 实测：提了三条问题，维护者照着改了 README</title>
+<meta name="description" content="对开源项目 magpie 做真机实测，找出三处文档与实现不一致，作者据此修改 README（commit 11c3fbb）。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+
+<p class="muted"><a href="../">← 返回</a></p>
+
+<span class="tag">✅ 已复现 · 已采纳</span>
+<h1>magpie：三条实测问题，维护者照着改了 README</h1>
+<p class="lead">2026-09 · 开源项目实测 · 采纳 commit <code>11c3fbb</code></p>
+
+<h2>结论</h2>
+
+<p>我给一个开源项目提了三条实测问题，没有提 PR，只贴了我机器上的现象和数字。维护者自己判断后，改了三行 README。</p>
+
+<blockquote>三条能落地；两百条只会让人先把邮件关了。<br>——这是我后来在 X 上写过的一句话，出处就是这件事。</blockquote>
+
+<h2>环境</h2>
+
+<div class="kv">
+  <span>项目：magpie</span>
+  <span>方式：本地实际运行</span>
+  <span>口径：只报我能截图或量出来的现象</span>
+</div>
+
+<h2>做法</h2>
+
+<p>没有去读它的实现找 bug，而是把自己当用户跑一遍，记录两种东西：</p>
+
+<p>一是<strong>文档说的和我看到的不一样</strong>——按 README 走，出来的结果不是它描述的那样。<br>
+二是<strong>数字对不上</strong>——它给的参考值和我在本机跑出的值有差。</p>
+
+<p>每条都附上：我用的输入、执行到哪一步、看到的原始输出。不写「感觉有点慢」，写「第几轮、多少秒」。</p>
+
+<blockquote>原则：不搬 PR，只贴截图和我机器上的数字。</blockquote>
+
+<h2>结果</h2>
+
+<p>维护者采纳并更新了文档，commit <code>11c3fbb</code>。</p>
+
+<p>这件事真正的价值不在于「提了三条」，而在于验证了一个方法：<strong>用户视角的实测，比代码视角的审查更容易被维护者接受</strong>，因为它带着可核对的现象，不带着判断。</p>
+
+<h2>可复用的地方</h2>
+
+<table>
+  <tr><th>做法</th><th>为什么有效</th></tr>
+  <tr><td>只报现象，不给结论</td><td>维护者不需要反驳你的判断，只需要核对现象</td></tr>
+  <tr><td>每条带原始输出</td><td>他可以自己复现，不用相信你</td></tr>
+  <tr><td>数量控制住</td><td>三条能被读、被改；三十条只会被归档</td></tr>
+</table>
+
+<footer><p class="muted"><a href="../">← 返回全部笔记</a></p></footer>
+</div>
+</body>
+</html>

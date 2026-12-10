@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen-SVG 实测：说明和 23 页报告都有，生成跑不了</title>
+<meta name="description" content="Qwen-SVG 发布当天实测：仓库只有说明与技术报告，无模型权重；官方样例可渲出静帧，但文件里的字幕未出现。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+
+<p class="muted"><a href="../">← 返回</a></p>
+
+<span class="tag">⏸️ 只能验样例 · 无法复现生成</span>
+<h1>Qwen-SVG：一份 SVG 代码同时写画面、动画、文字和声音</h1>
+<p class="lead">2026-12 · 发布当天实测 · 结论受限于「无权重」</p>
+
+<h2>结论</h2>
+
+<p>概念很实在：一份 SVG 代码里同时写画面、动画、文字和声音，不再需要视频编码那套流水线。</p>
+
+<p>但现在验不了生成——仓库里只有说明和 23 页技术报告，<strong>没有模型权重</strong>，生成跑不起来。</p>
+
+<p>能验的只有官方样例。</p>
+
+<h2>环境</h2>
+
+<div class="kv">
+  <span>时间：发布当天</span>
+  <span>材料：仓库说明 + 23 页技术报告</span>
+  <span>权重：无</span>
+  <span>验证方式：浏览器渲染官方样例</span>
+</div>
+
+<h2>实测到的</h2>
+
+<table>
+  <tr><th>项</th><th>结果</th></tr>
+  <tr><td>模型权重</td><td>❌ 仓库未提供</td></tr>
+  <tr><td>官方样例渲染</td><td>✅ 可渲出静帧</td></tr>
+  <tr><td>文件内字幕</td><td>❌ 这一帧没有出现</td></tr>
+  <tr><td>文件内音频代码</td><td>文件里有余弦音频代码</td></tr>
+</table>
+
+<p>渲出来的是一张静态画面：画面在场，字幕没跟上。文件里明明写了字幕和音频代码，但那一帧字幕没出来。</p>
+
+<p>这不是说它做不了动画，而是说：<strong>看截图和看代码能得出的结论不一样</strong>。截图告诉你「画面有了」，代码告诉你「字幕和声音也写了」，但这一刻两者没对上。</p>
+
+<h2>和同期方案比</h2>
+
+<p>12 月 1 日文心那边放出的 Unlimited SVG 是可以下载部署的；这边发布当天只有代码表征层。</p>
+
+<p>一个是「能装能跑」，一个是「概念+报告」。同样是 SVG 路线，成熟度不在一个阶段。</p>
+
+<h2>局限</h2>
+
+<p>这条笔记只到「样例渲染 + 材料盘点」，没有到「生成质量」。因为没权重，任何关于生成好坏的判断都是猜的。</p>
+
+<p>所以标记是⏸️，不是✅也不是❌。等权重放出来再补测。</p>
+
+<footer><p class="muted"><a href="../">← 返回全部笔记</a></p></footer>
+</div>
+</body>
+</html>

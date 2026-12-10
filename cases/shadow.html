@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三维场景的影子：公式对了，世界没造出来（GLM-5.4 实测）</title>
+<meta name="description" content="让 GLM-5.4 写一整天日照的三维场景，顶视相机逐帧量像素：16 个时刻影子/杆高=0.9962×cot(高度角)，R²=1.0000；第 17 点太阳 9.7° 时影子出界。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+
+<p class="muted"><a href="../">← 返回</a></p>
+
+<span class="tag">✅ 16 个时刻成立 · ❌ 第 17 点出界</span>
+<h1>AI 画的黄昏，影子是算的还是贴上去的？</h1>
+<p class="lead">2026-11 · GLM-5.4 三维自洽 · 可复现</p>
+
+<h2>结论</h2>
+
+<p>影子是真算的，不是画上去的。</p>
+
+<p>但它只在自己铺好的那块台面上成立。太阳一压低，影子该走多远算得很准，可那块地面不够长——影子直接走出了场景。</p>
+
+<blockquote>公式对了，世界没造出来。</blockquote>
+
+<h2>环境</h2>
+
+<div class="kv">
+  <span>模型：GLM-5.4</span>
+  <span>产物：单个 HTML + Three.js</span>
+  <span>观测：顶视相机逐帧渲染</span>
+  <span>采样：16 个时刻 + 1 个边界点</span>
+</div>
+
+<h2>怎么量的</h2>
+
+<p>不看它的代码，只看它画出来的像素。原因是：代码可以写得像对的，画面不会。</p>
+
+<pre><code>1. 给它一个时间接口 setTime(t)，逐帧渲染，不用截图猜
+2. 场景减到只剩一根杆和地面，免得别的东西混进像素
+3. 拿公式当答案：影子长 = 杆高 ÷ tan(太阳高度角)
+4. 拟合。斜率该是 1、截距该是 0</code></pre>
+
+<p>这里有个我自己踩过的坑：第一版量出 43% 的误差，原因是把屏幕左右搞反了。<strong>尺子错了，结论就反。</strong>这条后来写在方法里当警示。</p>
+
+<h2>数字</h2>
+
+<table>
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>拟合关系</td><td>影子长 / 杆高 = 0.9962 × cot(太阳高度角)</td></tr>
+  <tr><td>拟合优度</td><td>R² = 1.0000（16 个时刻）</td></tr>
+  <tr><td>误差中位数</td><td>0.80%</td></tr>
+  <tr><td>第 17 个点</td><td>太阳高度角 9.7°，影子需要 116.7 个单位</td></tr>
+  <tr><td>场景台面</td><td>只铺到 ±100</td></tr>
+</table>
+
+<p>前 16 个点斜率 0.9962、R² 1.0000，这类结果通常会被当成「模型懂物理」。</p>
+
+<p>但第 17 个点说明另一件事：它把公式算对了，却<strong>没有为公式留出余地</strong>。物理写对了，容器没跟上。</p>
+
+<h2>为什么这个洞值得记</h2>
+
+<p>因为它只出现在边界上。白天画面怎么截都好看，只有太阳压到最低那几分钟，才会露出来。</p>
+
+<p>这类问题在发布稿里永远不会出现——发布稿展示的是最优区间。</p>
+
+<blockquote>验收这活，只能信尺子。</blockquote>
+
+<footer><p class="muted"><a href="../">← 返回全部笔记</a></p></footer>
+</div>
+</body>
+</html>

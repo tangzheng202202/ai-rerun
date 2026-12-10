@@ -1,0 +1,45 @@
+{
+  "site": "AI 复现笔记",
+  "owner": "秋十三",
+  "x": "https://x.com/zhengtang364848",
+  "positioning": "把 AI 厂商的官方说法在自己机器上跑一遍，只给四样东西：环境、命令、截图、数字。",
+  "notation": {
+    "verified": "✅ 实测：有命令和原始输出",
+    "pending": "⏸️ 待验证：部分条件缺失，结论只在该范围内成立",
+    "failed": "❌ 未复现：按官方说明操作跑不通，附失败现象"
+  },
+  "cases": [
+    {
+      "id": "magpie",
+      "title": "magpie：三条实测问题被维护者采纳，改了 README",
+      "date": "2026-09",
+      "status": "verified",
+      "commit": "11c3fbb",
+      "url": "cases/magpie.html",
+      "one_line": "不提 PR，只贴现象和数字；维护者自己判断后改了三行 README。"
+    },
+    {
+      "id": "shadow",
+      "title": "三维场景的影子：公式对了，世界没造出来（GLM-5.4）",
+      "date": "2026-11",
+      "status": "verified_with_boundary",
+      "url": "cases/shadow.html",
+      "one_line": "16 个时刻影子长/杆高=0.9962×cot(高度角)，R²=1.0000；第 17 点太阳 9.7° 时需 116.7 但台面只到 ±100。",
+      "numbers": {
+        "fit": "影子长 / 杆高 = 0.9962 × cot(太阳高度角)",
+        "r2": 1.0000,
+        "samples": 16,
+        "median_error": "0.80%",
+        "boundary": "太阳高度角 9.7°，影子需 116.7 单位，场景 ±100"
+      }
+    },
+    {
+      "id": "qwen-svg",
+      "title": "Qwen-SVG：说明和 23 页报告都有，生成跑不了",
+      "date": "2026-12",
+      "status": "pending",
+      "url": "cases/qwen-svg.html",
+      "one_line": "仓库无模型权重；官方样例可渲静帧，但字幕未出现；同路线文心 Unlimited SVG 可下载部署。"
+    }
+  ]
+}
